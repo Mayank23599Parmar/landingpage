@@ -86,51 +86,48 @@ export default function EditorPage() {
     ? `Saved ${lastSaved.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`
     : null;
 
+  const [mobileTab, setMobileTab] = useState<"edit" | "preview">("edit");
+
   return (
     <div className="app-page flex h-screen flex-col">
       {/* Premium Header */}
       <header
-        className="app-header flex shrink-0 items-center justify-between px-4 py-0"
+        className="app-header flex shrink-0 items-center justify-between px-3 sm:px-4 py-0"
         style={{ height: 52, zIndex: 50 }}
       >
         {/* Left: nav + business name */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           <button
             onClick={() => router.push("/dashboard")}
-            className="app-btn-ghost flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-all"
+            className="app-btn-ghost flex items-center gap-1.5 rounded-lg px-2 sm:px-3 py-1.5 text-xs font-medium transition-all shrink-0"
           >
             <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
               <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
             </svg>
-            Dashboard
+            <span className="hidden sm:inline">Dashboard</span>
           </button>
 
-          <div className="h-4 w-px bg-[var(--app-border)]" />
+          <div className="hidden sm:block h-4 w-px bg-[var(--app-border)]" />
 
           {/* Logo dot + business name */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 min-w-0">
             <div
-              className="w-5 h-5 rounded-md flex items-center justify-center text-xs font-bold text-white"
+              className="w-5 h-5 rounded-md flex items-center justify-center text-xs font-bold text-white shrink-0"
               style={{ background: "linear-gradient(135deg, #6366f1, #8b5cf6)" }}
             >
               P
             </div>
-            <span className="text-sm font-semibold text-[var(--app-text)]">
+            <span className="text-sm font-semibold text-[var(--app-text)] truncate max-w-[120px] sm:max-w-none">
               {businessName}
             </span>
           </div>
 
-          {/* Autosave indicator */}
-          <div className="ml-2 flex items-center gap-1.5">
+          {/* Autosave indicator — hidden on mobile */}
+          <div className="hidden sm:flex ml-2 items-center gap-1.5">
             <AnimatePresence mode="wait">
               {isSaving ? (
-                <motion.div
-                  key="saving"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  className="flex items-center gap-1.5"
-                >
+                <motion.div key="saving" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+                  className="flex items-center gap-1.5">
                   <svg className="animate-spin h-3 w-3" fill="none" viewBox="0 0 24 24" style={{ color: "#6366f1" }}>
                     <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                     <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
@@ -138,13 +135,8 @@ export default function EditorPage() {
                   <span className="app-text-faint text-xs">Saving…</span>
                 </motion.div>
               ) : savedLabel ? (
-                <motion.div
-                  key="saved"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  className="flex items-center gap-1.5"
-                >
+                <motion.div key="saved" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+                  className="flex items-center gap-1.5">
                   <div className="w-1.5 h-1.5 rounded-full" style={{ background: "#10B981" }} />
                   <span className="app-text-faint text-xs">{savedLabel}</span>
                 </motion.div>
@@ -154,13 +146,13 @@ export default function EditorPage() {
         </div>
 
         {/* Right: actions */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <ThemeToggle size="sm" />
 
-          {/* Preview button */}
+          {/* Preview button — hidden on mobile (handled by tab) */}
           <button
             onClick={() => window.open(`/preview/${pageId}`, "_blank")}
-            className="app-btn-ghost flex items-center gap-2 rounded-lg px-4 py-1.5 text-xs font-semibold transition-all"
+            className="hidden sm:flex app-btn-ghost items-center gap-2 rounded-lg px-4 py-1.5 text-xs font-semibold transition-all"
           >
             <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
               <path strokeLinecap="round" strokeLinejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
@@ -168,10 +160,10 @@ export default function EditorPage() {
             Preview
           </button>
 
-          {/* PDF Download button */}
+          {/* PDF button — hidden on mobile */}
           <button
             onClick={handleDownloadPdf}
-            className="app-btn-ghost flex items-center gap-2 rounded-lg px-4 py-1.5 text-xs font-semibold transition-all"
+            className="hidden sm:flex app-btn-ghost items-center gap-2 rounded-lg px-4 py-1.5 text-xs font-semibold transition-all"
           >
             <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
               <path strokeLinecap="round" strokeLinejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -179,8 +171,7 @@ export default function EditorPage() {
             PDF
           </button>
 
-          {/* Divider */}
-          <div className="h-5 w-px bg-[var(--app-border)]" />
+          <div className="hidden sm:block h-5 w-px bg-[var(--app-border)]" />
 
           {/* Publish button */}
           <motion.button
@@ -188,7 +179,7 @@ export default function EditorPage() {
             disabled={publishing}
             whileHover={{ scale: publishing ? 1 : 1.03 }}
             whileTap={{ scale: 0.97 }}
-            className="flex items-center gap-2 px-5 py-1.5 rounded-lg text-xs font-bold text-white transition-all"
+            className="flex items-center gap-2 px-3 sm:px-5 py-1.5 rounded-lg text-xs font-bold text-white transition-all"
             style={{
               background: publishSuccess
                 ? "linear-gradient(135deg, #059669, #10B981)"
@@ -204,14 +195,14 @@ export default function EditorPage() {
                   <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                   <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
                 </svg>
-                Publishing…
+                <span className="hidden sm:inline">Publishing…</span>
               </>
             ) : publishSuccess ? (
               <>
                 <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                 </svg>
-                Published!
+                <span className="hidden sm:inline">Published!</span>
               </>
             ) : (
               <>
@@ -225,15 +216,54 @@ export default function EditorPage() {
         </div>
       </header>
 
+      {/* Mobile tab bar */}
+      <div className="flex sm:hidden border-b border-[var(--app-border-subtle)] bg-[var(--app-panel-bg)]">
+        <button
+          onClick={() => setMobileTab("edit")}
+          className={`flex-1 py-2.5 text-xs font-semibold transition-colors ${
+            mobileTab === "edit"
+              ? "text-indigo-400 border-b-2 border-indigo-400"
+              : "text-[var(--app-text-faint)]"
+          }`}
+        >
+          ✏️ Edit
+        </button>
+        <button
+          onClick={() => setMobileTab("preview")}
+          className={`flex-1 py-2.5 text-xs font-semibold transition-colors ${
+            mobileTab === "preview"
+              ? "text-indigo-400 border-b-2 border-indigo-400"
+              : "text-[var(--app-text-faint)]"
+          }`}
+        >
+          👁️ Preview
+        </button>
+      </div>
+
       {/* Editor body */}
-      <div
-        className="grid flex-1 overflow-hidden"
-        style={{ gridTemplateColumns: "340px 1fr" }}
-      >
-        <div className="app-panel overflow-hidden border-r border-[var(--app-border-subtle)]">
-          <LeftPanel />
+      <div className="flex-1 overflow-hidden">
+        {/* Desktop: side-by-side */}
+        <div
+          className="hidden sm:grid h-full"
+          style={{ gridTemplateColumns: "340px 1fr" }}
+        >
+          <div className="app-panel overflow-hidden border-r border-[var(--app-border-subtle)]">
+            <LeftPanel />
+          </div>
+          <RightPanel />
         </div>
-        <RightPanel />
+        {/* Mobile: one panel at a time */}
+        <div className="flex sm:hidden h-full overflow-hidden">
+          {mobileTab === "edit" ? (
+            <div className="flex-1 overflow-hidden app-panel">
+              <LeftPanel />
+            </div>
+          ) : (
+            <div className="flex-1 overflow-hidden">
+              <RightPanel />
+            </div>
+          )}
+        </div>
       </div>
 
       {showShare && pageData && (

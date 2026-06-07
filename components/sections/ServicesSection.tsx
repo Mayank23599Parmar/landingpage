@@ -58,7 +58,7 @@ export function ServicesSection({ section, theme, editable, pdfMode, onFieldUpda
   /* ── NUMBERED list (Professional / Minimal) ──────────────────────────── */
   if (layout === "numbered") {
     return (
-      <section id="services" className="px-6 py-20" ref={ref}>
+      <section id="services" className="px-4 sm:px-6 py-12 sm:py-20" ref={ref}>
         <div className="mx-auto max-w-5xl">
           <motion.div
             initial={{ opacity: 0, y: 20 }} animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -103,7 +103,7 @@ export function ServicesSection({ section, theme, editable, pdfMode, onFieldUpda
   /* ── MENU (Restaurant / Cafe) ────────────────────────────────────────── */
   if (layout === "menu") {
     return (
-      <section id="services" className="px-6 py-20" ref={ref}>
+      <section id="services" className="px-4 sm:px-6 py-12 sm:py-20" ref={ref}>
         <div className="mx-auto max-w-3xl">
           <motion.div
             initial={{ opacity: 0, y: 20 }} animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -149,7 +149,7 @@ export function ServicesSection({ section, theme, editable, pdfMode, onFieldUpda
   /* ── FEATURE alternating (Tech / Education) ──────────────────────────── */
   if (layout === "feature") {
     return (
-      <section id="services" className="px-6 py-20" ref={ref}>
+      <section id="services" className="px-4 sm:px-6 py-12 sm:py-20" ref={ref}>
         <div className="mx-auto max-w-5xl">
           <motion.div
             initial={{ opacity: 0, y: 20 }} animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -198,7 +198,7 @@ export function ServicesSection({ section, theme, editable, pdfMode, onFieldUpda
   /* ── LARGE-CARDS 2-col (Bold / Glamour / Real Estate) ───────────────── */
   if (layout === "large-cards") {
     return (
-      <section id="services" className="px-6 py-20" ref={ref}>
+      <section id="services" className="px-4 sm:px-6 py-12 sm:py-20" ref={ref}>
         <div className="mx-auto max-w-6xl">
           <motion.div
             initial={{ opacity: 0, y: 20 }} animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -245,7 +245,7 @@ export function ServicesSection({ section, theme, editable, pdfMode, onFieldUpda
 
   /* ── GRID (default: Medical / Retail / etc.) ─────────────────────────── */
   return (
-    <section id="services" className="px-6 py-20" ref={ref}>
+    <section id="services" className="px-4 sm:px-6 py-12 sm:py-20" ref={ref}>
       <div className="mx-auto max-w-6xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }} animate={inView ? { opacity: 1, y: 0 } : {}}

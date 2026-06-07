@@ -4,6 +4,8 @@ export interface TemplateTheme {
   templateId: string;
   dark: boolean;
   rootClass: string;
+  /** Explicit renderer — determines which standalone template component renders this page */
+  renderer?: "bold" | "dark" | "magazine" | "split" | "vibrant" | "minimal" | "diagonal" | "centered" | "neon";
   // Hero
   heroLayout: "centered" | "split-left" | "minimal" | "fullscreen" | "diagonal" | "magazine";
   heroOverlayOpacity: number;
@@ -117,7 +119,7 @@ export const TEMPLATE_THEMES: Record<string, TemplateTheme> = {
   // ─── 4. Warm Restaurant (Restaurant / Cafe / Catering) ───────────────────
   template_warm_restaurant: {
     templateId: "template_warm_restaurant",
-    dark: true,
+    dark: false,
     rootClass: "",
     heroLayout: "fullscreen",
     heroOverlayOpacity: 0.55,

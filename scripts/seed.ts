@@ -224,35 +224,52 @@ async function main() {
     });
   }
 
-  // Seed one extra page per industry using variant template (template_{industry}_3)
+  // Seed all 10 template variants per industry as draft pages
+  // variant 1 = legacy template (already seeded as main page above)
+  // variants 2-10 = new unique design systems
   const industries: BusinessCategory[] = [
     "clinic", "restaurant", "salon", "gym", "tech",
     "real_estate", "retail", "creative", "education", "professional",
   ];
 
+  // Renderer names for display
+  const rendererNames: Record<number, string> = {
+    2: "Split", 3: "Magazine", 4: "Vibrant", 5: "Diagonal",
+    6: "Dark", 7: "Minimal", 8: "Centered", 9: "Neon", 10: "Bold",
+  };
+
+  let variantCount = 0;
   for (const industry of industries) {
-    const variantId = `template_${industry}_3`;
     const demo = DEMO_USERS.find((u) => u.category === industry);
     if (!demo) continue;
-
     const user = await usersCol.findOne({ email: demo.email });
     if (!user) continue;
 
-    const onboarding = buildOnboarding({ ...demo, businessName: `${demo.businessName} Variant` });
-    const pageData = buildPageFromOnboarding(onboarding, variantId, appUrl);
-    const slug = `${pageData.slug}-variant`;
+    // Create variants 2–10 for each industry
+    for (let v = 2; v <= 10; v++) {
+      const variantId = `template_${industry}_${v}`;
+      const rendererName = rendererNames[v] ?? `Variant ${v}`;
+      const onboarding = buildOnboarding({ ...demo, businessName: `${demo.businessName} — ${rendererName}` });
+      const pageData = buildPageFromOnboarding(onboarding, variantId, appUrl);
+      const slug = `${industry}-${rendererName.toLowerCase()}-demo`;
 
-    await pagesCol.insertOne({
-      userId: user._id,
-      slug,
-      status: "draft",
-      templateId: variantId,
-      seo: { ...pageData.seo, canonicalUrl: `${appUrl}/p/${slug}` },
-      settings: pageData.settings,
-      sections: pageData.sections,
-      createdAt: new Date(),
-      updatedAt: new Date(),
-    });
+      // Skip if slug already exists
+      const existing = await pagesCol.findOne({ slug });
+      if (existing) continue;
+
+      await pagesCol.insertOne({
+        userId: user._id,
+        slug,
+        status: "draft",
+        templateId: variantId,
+        seo: { ...pageData.seo, canonicalUrl: `${appUrl}/p/${slug}` },
+        settings: pageData.settings,
+        sections: pageData.sections,
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      });
+      variantCount++;
+    }
   }
 
   console.log("=".repeat(72));
@@ -268,7 +285,7 @@ async function main() {
   console.log("\n" + "=".repeat(72));
   console.log(`  Templates in registry: ${TEMPLATES.length}`);
   console.log(`  Published pages: ${credentials.length}`);
-  console.log(`  Draft variant pages: ${industries.length}`);
+  console.log(`  Draft variant pages (all 10 designs × 10 industries): ${variantCount}`);
   console.log("=".repeat(72));
   console.log("\nSeed complete. Login at http://localhost:3000/auth/login\n");
 

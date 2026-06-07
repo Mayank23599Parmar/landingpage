@@ -102,7 +102,7 @@ export function AboutSection({ section, theme, editable, pdfMode, onFieldUpdate,
                 sectionId={section.id}
                 editable={editable}
                 onFieldUpdate={onFieldUpdate}
-                className={`mb-6 text-3xl font-bold md:text-4xl ${textColor} ${headingExtra}`}
+                className={`mb-6 text-2xl sm:text-3xl font-bold md:text-4xl ${textColor} ${headingExtra}`}
                 as="h2"
                 style={hStyle}
               />
@@ -174,7 +174,7 @@ export function AboutSection({ section, theme, editable, pdfMode, onFieldUpdate,
               sectionId={section.id}
               editable={editable}
               onFieldUpdate={onFieldUpdate}
-              className={`mb-5 text-3xl font-bold md:text-4xl ${textColor} ${headingExtra}`}
+              className={`mb-5 text-2xl sm:text-3xl font-bold md:text-4xl ${textColor} ${headingExtra}`}
               as="h2"
               style={hStyle}
             />
@@ -235,7 +235,7 @@ export function AboutSection({ section, theme, editable, pdfMode, onFieldUpdate,
             sectionId={section.id}
             editable={editable}
             onFieldUpdate={onFieldUpdate}
-            className={`mb-5 text-3xl font-bold md:text-4xl ${textColor} ${headingExtra}`}
+            className={`mb-5 text-2xl sm:text-3xl font-bold md:text-4xl ${textColor} ${headingExtra}`}
             as="h2"
             style={hStyle}
           />

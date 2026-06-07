@@ -23,6 +23,7 @@ interface Combo {
   statStyle: TemplateTheme["statStyle"];
   cr: string; // card border-radius class
   br: string; // button border-radius class
+  renderer: TemplateTheme["renderer"]; // explicit renderer
 }
 
 interface FontPair {
@@ -51,6 +52,7 @@ const COMBOS: Combo[] = [
     servicesLayout: "grid", aboutLayout: "split",
     animVariant: "slideUp", animSpeed: "normal", statStyle: "card",
     cr: "rounded-2xl", br: "rounded-full",
+    renderer: "split",
   },
   // 1 — Light / Magazine / Numbered / Story / Fade
   {
@@ -59,6 +61,7 @@ const COMBOS: Combo[] = [
     servicesLayout: "numbered", aboutLayout: "story",
     animVariant: "fade", animSpeed: "slow", statStyle: "plain",
     cr: "rounded-none", br: "rounded-none",
+    renderer: "magazine",
   },
   // 2 — Light / Split-Left / Feature / Centered / SlideLeft
   {
@@ -67,6 +70,7 @@ const COMBOS: Combo[] = [
     servicesLayout: "feature", aboutLayout: "centered",
     animVariant: "slideLeft", animSpeed: "normal", statStyle: "pill",
     cr: "rounded-xl", br: "rounded-lg",
+    renderer: "vibrant",
   },
   // 3 — Light / Fullscreen / Large-Cards / Split / Scale
   {
@@ -75,6 +79,7 @@ const COMBOS: Combo[] = [
     servicesLayout: "large-cards", aboutLayout: "split",
     animVariant: "scale", animSpeed: "normal", statStyle: "card",
     cr: "rounded-2xl", br: "rounded-full",
+    renderer: "diagonal",
   },
   // 4 — DARK / Diagonal / Feature / Centered / Stagger
   {
@@ -83,6 +88,7 @@ const COMBOS: Combo[] = [
     servicesLayout: "feature", aboutLayout: "centered",
     animVariant: "stagger", animSpeed: "normal", statStyle: "card",
     cr: "rounded-xl", br: "rounded-lg",
+    renderer: "dark",
   },
   // 5 — Light / Minimal / Numbered / Story / Fade (slow)
   {
@@ -91,6 +97,7 @@ const COMBOS: Combo[] = [
     servicesLayout: "numbered", aboutLayout: "story",
     animVariant: "fade", animSpeed: "slow", statStyle: "plain",
     cr: "rounded-none", br: "rounded-none",
+    renderer: "minimal",
   },
   // 6 — Light / Centered / Menu / Split / Scale
   {
@@ -99,6 +106,7 @@ const COMBOS: Combo[] = [
     servicesLayout: "menu", aboutLayout: "split",
     animVariant: "scale", animSpeed: "normal", statStyle: "pill",
     cr: "rounded-3xl", br: "rounded-full",
+    renderer: "centered",
   },
   // 7 — Light / Split-Left / Grid / Centered / SlideUp fast
   {
@@ -107,6 +115,7 @@ const COMBOS: Combo[] = [
     servicesLayout: "grid", aboutLayout: "centered",
     animVariant: "slideUp", animSpeed: "fast", statStyle: "card",
     cr: "rounded-2xl", br: "rounded-xl",
+    renderer: "neon",
   },
   // 8 — DARK / Fullscreen / Large-Cards / Story / Explosive
   {
@@ -115,6 +124,7 @@ const COMBOS: Combo[] = [
     servicesLayout: "large-cards", aboutLayout: "story",
     animVariant: "explosive", animSpeed: "fast", statStyle: "pill",
     cr: "rounded-xl", br: "rounded-lg",
+    renderer: "bold",
   },
 ];
 
@@ -219,6 +229,7 @@ function buildTheme(id: string, combo: Combo, cfg: PaletteCfg): TemplateTheme {
     templateId: id,
     dark,
     rootClass: "",
+    renderer: combo.renderer,
     heroLayout: combo.heroLayout,
     heroOverlayOpacity: combo.heroOverlayOpacity,
     heroAccent: combo.heroAccent,

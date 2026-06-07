@@ -14,6 +14,18 @@ import { SocialSection } from "./SocialSection";
 import { MapSection } from "./MapSection";
 import { ContactSection } from "./ContactSection";
 import { FooterSection } from "./FooterSection";
+import { MenuSection } from "./MenuSection";
+import { GallerySection } from "./GallerySection";
+import { TeamSection } from "./TeamSection";
+import { TemplateDark } from "@/components/templates/TemplateDark";
+import { TemplateMagazine } from "@/components/templates/TemplateMagazine";
+import { TemplateBold } from "@/components/templates/TemplateBold";
+import { TemplateSplit } from "@/components/templates/TemplateSplit";
+import { TemplateVibrant } from "@/components/templates/TemplateVibrant";
+import { TemplateMinimal } from "@/components/templates/TemplateMinimal";
+import { TemplateDiagonal } from "@/components/templates/TemplateDiagonal";
+import { TemplateCentered } from "@/components/templates/TemplateCentered";
+import { TemplateNeon } from "@/components/templates/TemplateNeon";
 
 interface SectionRendererProps {
   sections: PageSection[];
@@ -50,6 +62,29 @@ export function SectionRenderer({
   const visible = [...sections]
     .filter((s) => s.visible)
     .sort((a, b) => a.order - b.order);
+
+  const templateProps = { sections: visible, settings, theme, editable, pdfMode, onFieldUpdate };
+
+  // ─── Standalone template routing ────────────────────────────────────────────
+  // Prefer explicit renderer field; fall back to legacy flag-based detection.
+
+  const r = theme.renderer;
+  if (r === "bold")     return <TemplateBold {...templateProps} />;
+  if (r === "dark")     return <TemplateDark {...templateProps} />;
+  if (r === "magazine") return <TemplateMagazine {...templateProps} />;
+  if (r === "split")    return <TemplateSplit {...templateProps} />;
+  if (r === "vibrant")  return <TemplateVibrant {...templateProps} />;
+  if (r === "minimal")  return <TemplateMinimal {...templateProps} />;
+  if (r === "diagonal") return <TemplateDiagonal {...templateProps} />;
+  if (r === "centered") return <TemplateCentered {...templateProps} />;
+  if (r === "neon")     return <TemplateNeon {...templateProps} />;
+
+  // Legacy flag-based routing (for the original 10 hand-crafted templates)
+  if (theme.dark && theme.animVariant === "explosive") return <TemplateBold {...templateProps} />;
+  if (theme.dark) return <TemplateDark {...templateProps} />;
+  if (theme.heroLayout === "magazine") return <TemplateMagazine {...templateProps} />;
+
+  // ─── Default: section-by-section rendering ──────────────────────────────────
 
   const cssVars = {
     "--color-primary": settings.primaryColor,
@@ -115,6 +150,12 @@ export function SectionRenderer({
               section,
               wrapped(<TestimonialsSection section={section} {...props} />)
             );
+          case "menu":
+            return sectionPage(section, <MenuSection section={section} {...props} />);
+          case "gallery":
+            return sectionPage(section, <GallerySection section={section} {...props} />);
+          case "team":
+            return sectionPage(section, <TeamSection section={section} {...props} />);
           case "social":
             return sectionPage(section, <SocialSection section={section} {...props} />);
           case "map":
