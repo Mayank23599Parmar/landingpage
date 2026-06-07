@@ -25,7 +25,7 @@ interface TemplateProps {
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 function getSec(sections: PageSection[], id: string) { return sections.find(s => s.id === id); }
 
-function MinimalHeader({ section, settings, editable, onFieldUpdate, theme }: {
+function MinimalHeader({ section, editable, onFieldUpdate, theme }: {
   section?: PageSection; settings: PageSettings; editable?: boolean;
   onFieldUpdate?: (id: string, f: string, v: string) => void; theme: TemplateTheme;
 }) {
@@ -201,7 +201,6 @@ function MinimalTestimonials({ section, editable, onFieldUpdate, theme, pdfMode 
   const { ref, visible: inView } = useSectionVisible(pdfMode);
   const data = (section?.data ?? {}) as { heading?: string; items?: Array<{name: string; role?: string; quote: string}> };
   const items = (data.items ?? []).slice(0, 3);
-  const hStyle: React.CSSProperties = theme.headingFont ? { fontFamily: theme.headingFont } : {};
 
   return (
     <section ref={ref as React.LegacyRef<HTMLDivElement>} id="testimonials" className="py-12 sm:py-20">
@@ -250,7 +249,7 @@ function MinimalContact({ section, editable, onFieldUpdate, theme, pdfMode }: {
               ? <EditableText value={data.heading || "Let's Talk"} field="heading" sectionId={section.id}
                   editable={editable} onFieldUpdate={onFieldUpdate}
                   className="text-2xl sm:text-3xl font-bold text-gray-900" as="h2" style={hStyle} />
-              : <h2 className="text-2xl sm:text-3xl font-bold text-gray-900" style={hStyle}>Let's Talk</h2>
+              : <h2 className="text-2xl sm:text-3xl font-bold text-gray-900" style={hStyle}>{"Let's Talk"}</h2>
             }
             <div className="mt-6 space-y-3 text-sm text-gray-600">
               {data.phone && <p>{data.phone}</p>}

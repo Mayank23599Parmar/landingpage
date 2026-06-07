@@ -261,9 +261,9 @@ function VibrantTestimonials({ section, editable, onFieldUpdate, theme, pdfMode 
             <motion.div key={i} initial={{ opacity: 0, y: 24 }} animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: i * 0.1, ease: EASE }}
               className="rounded-3xl bg-white border border-gray-100 p-6 shadow-sm hover:shadow-lg transition-shadow">
-              <p className="text-4xl font-extrabold leading-none mb-3" style={{ color: "var(--color-primary)" }}>"</p>
+              <p className="text-4xl font-extrabold leading-none mb-3" style={{ color: "var(--color-primary)" }}>&ldquo;</p>
               <StarRating rating={item.rating ?? 5} />
-              <p className="mt-3 text-gray-700 text-sm leading-relaxed italic">"{item.quote}"</p>
+              <p className="mt-3 text-gray-700 text-sm leading-relaxed italic">{`"${item.quote}"`}</p>
               <div className="mt-4 flex items-center gap-3">
                 <div className="w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-bold"
                   style={{ background: i % 2 === 0 ? "var(--color-primary)" : "var(--color-secondary)" }}>
@@ -301,7 +301,7 @@ function VibrantContact({ section, editable, onFieldUpdate, theme, pdfMode }: {
             ? <EditableText value={data.heading || "Let's Connect"} field="heading" sectionId={section.id}
                 editable={editable} onFieldUpdate={onFieldUpdate}
                 className="text-2xl sm:text-3xl font-extrabold" as="h2" style={hStyle} />
-            : <h2 className="text-2xl sm:text-3xl font-extrabold" style={hStyle}>Let's Connect</h2>
+            : <h2 className="text-2xl sm:text-3xl font-extrabold" style={hStyle}>{"Let's Connect"}</h2>
           }
           {data.subheading && (
             <p className="mt-3 text-white/80 text-sm">{data.subheading}</p>

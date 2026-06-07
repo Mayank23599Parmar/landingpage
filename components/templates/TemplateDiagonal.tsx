@@ -26,7 +26,7 @@ interface TemplateProps {
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 function getSec(sections: PageSection[], id: string) { return sections.find(s => s.id === id); }
 
-function DiagHeader({ section, settings, editable, onFieldUpdate, theme }: {
+function DiagHeader({ section, editable, onFieldUpdate, theme }: {
   section?: PageSection; settings: PageSettings; editable?: boolean;
   onFieldUpdate?: (id: string, f: string, v: string) => void; theme: TemplateTheme;
 }) {
@@ -244,7 +244,7 @@ function DiagTestimonials({ section, editable, onFieldUpdate, theme, pdfMode }: 
               transition={{ duration: 0.6, delay: i * 0.1, ease: EASE }}
               className="rounded-2xl p-6 bg-white/5 border border-white/10">
               <StarRating rating={item.rating ?? 5} />
-              <p className="mt-4 text-gray-300 text-sm italic leading-relaxed">"{item.quote}"</p>
+              <p className="mt-4 text-gray-300 text-sm italic leading-relaxed">{`"${item.quote}"`}</p>
               <p className="mt-4 font-semibold text-white text-sm">{item.name}</p>
               {item.role && <p className="text-xs text-gray-500">{item.role}</p>}
             </motion.div>

@@ -297,7 +297,7 @@ function SplitTestimonials({ section, editable, onFieldUpdate, theme, pdfMode }:
               className="bg-white rounded-2xl p-6 sm:p-8 border-l-4"
               style={{ borderLeftColor: i % 2 === 0 ? "var(--color-primary)" : "var(--color-secondary)" }}>
               <StarRating rating={item.rating ?? 5} />
-              <p className="mt-4 text-gray-700 text-base italic leading-relaxed">"{item.quote}"</p>
+              <p className="mt-4 text-gray-700 text-base italic leading-relaxed">{`"${item.quote}"`}</p>
               <div className="mt-5 flex items-center gap-3">
                 <div className="w-9 h-9 rounded-full flex items-center justify-center text-white text-xs font-bold"
                   style={{ background: "var(--color-primary)" }}>

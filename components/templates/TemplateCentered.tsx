@@ -26,7 +26,7 @@ interface TemplateProps {
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 function getSec(sections: PageSection[], id: string) { return sections.find(s => s.id === id); }
 
-function CenHeader({ section, settings, editable, onFieldUpdate, theme }: {
+function CenHeader({ section, editable, onFieldUpdate, theme }: {
   section?: PageSection; settings: PageSettings; editable?: boolean;
   onFieldUpdate?: (id: string, f: string, v: string) => void; theme: TemplateTheme;
 }) {
@@ -60,7 +60,7 @@ function CenHeader({ section, settings, editable, onFieldUpdate, theme }: {
   );
 }
 
-function CenHero({ section, editable, onFieldUpdate, theme, pdfMode, settings }: {
+function CenHero({ section, editable, onFieldUpdate, theme, pdfMode }: {
   section?: PageSection; editable?: boolean;
   onFieldUpdate?: (id: string, f: string, v: string) => void; theme: TemplateTheme; pdfMode?: boolean; settings: PageSettings;
 }) {
@@ -237,7 +237,7 @@ function CenTestimonials({ section, editable, onFieldUpdate, theme, pdfMode }: {
             transition={{ duration: 0.7, ease: EASE }}>
             <StarRating rating={featured.rating ?? 5} />
             <p className="mt-6 text-xl sm:text-2xl text-gray-700 italic leading-relaxed max-w-2xl mx-auto" style={hStyle}>
-              "{featured.quote}"
+              {`"${featured.quote}"`}
             </p>
             <p className="mt-5 text-sm font-semibold text-gray-900">{featured.name}</p>
             {featured.role && <p className="text-xs text-gray-400">{featured.role}</p>}
@@ -248,7 +248,7 @@ function CenTestimonials({ section, editable, onFieldUpdate, theme, pdfMode }: {
             {rest.map((item, i) => (
               <motion.div key={i} initial={{ opacity: 0 }} animate={inView ? { opacity: 1 } : {}}
                 transition={{ duration: 0.5, delay: 0.3 + i * 0.1 }} className="text-left">
-                <p className="text-gray-600 text-sm italic leading-relaxed">"{item.quote}"</p>
+                <p className="text-gray-600 text-sm italic leading-relaxed">{`"${item.quote}"`}</p>
                 <p className="mt-3 text-sm font-semibold text-gray-900">{item.name}</p>
               </motion.div>
             ))}

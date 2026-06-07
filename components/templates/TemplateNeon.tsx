@@ -262,7 +262,7 @@ function NeonTestimonials({ section, editable, onFieldUpdate, theme, pdfMode }: 
               className="rounded-2xl p-6"
               style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)", backdropFilter: "blur(10px)" }}>
               <StarRating rating={item.rating ?? 5} />
-              <p className="mt-4 text-gray-400 text-sm italic leading-relaxed">"{item.quote}"</p>
+              <p className="mt-4 text-gray-400 text-sm italic leading-relaxed">{`"${item.quote}"`}</p>
               <div className="mt-5 flex items-center gap-3">
                 <div className="w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-bold"
                   style={{ background: "var(--color-primary)", boxShadow: "0 0 10px var(--color-primary)60" }}>
@@ -300,7 +300,7 @@ function NeonContact({ section, editable, onFieldUpdate, theme, pdfMode }: {
             ? <EditableText value={data.heading || "Let's Build Together"} field="heading" sectionId={section.id}
                 editable={editable} onFieldUpdate={onFieldUpdate}
                 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white" as="h2" style={hStyle} />
-            : <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white" style={hStyle}>Let's Build Together</h2>
+            : <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white" style={hStyle}>{"Let's Build Together"}</h2>
           }
           <div className="mt-6 space-y-3 text-sm text-gray-400">
             {data.phone && <p>📞 {data.phone}</p>}

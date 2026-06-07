@@ -265,7 +265,7 @@ function BoldHero({ section, editable, onFieldUpdate, theme, pdfMode }: {
               { num: "500+", label: "Members" },
               { num: "15+", label: "Trainers" },
               { num: "98%", label: "Results" },
-            ].map((stat, i) => (
+            ].map((stat) => (
               <div
                 key={stat.label}
                 className="px-8 py-4 border-r-2 last:border-r-0"
